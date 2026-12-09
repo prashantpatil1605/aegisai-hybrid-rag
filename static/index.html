@@ -1,0 +1,891 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='sTop' x1='15' y1='10' x2='88' y2='55' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ffcf70'/%3E%3Cstop offset='45%25' stop-color='%23ff9e2c'/%3E%3Cstop offset='100%25' stop-color='%23ff7b1c'/%3E%3C/linearGradient%3E%3ClinearGradient id='sFold' x1='12' y1='32' x2='62' y2='68' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ffb347'/%3E%3Cstop offset='55%25' stop-color='%23ff7a18'/%3E%3Cstop offset='100%25' stop-color='%23d9480f'/%3E%3C/linearGradient%3E%3ClinearGradient id='sBot' x1='24' y1='42' x2='88' y2='86' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23e8590c'/%3E%3Cstop offset='55%25' stop-color='%23ff791a'/%3E%3Cstop offset='100%25' stop-color='%23ffa94d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 48C6 24 25.5 7 50.5 7C75.5 7 94 25 94 47C94 58.5 84.5 64 71.5 64C64 64 58 61.8 54 59C60.5 57.5 64.5 52.2 64.5 45.5C64.5 36.5 57.2 30 47.5 30C33 30 22 41 22 55.5C22 72.5 35.5 86 53 86C67.5 86 80.5 79.5 90.5 69C84 84 68.5 93 50 93C25.5 93 6 73 6 48Z' fill='url(%23sBot)'/%3E%3Cpath d='M6 48C6 33.5 17.5 24 34 24C48.5 24 60 32.5 63.5 43.5C59 38.5 53 36 46.5 36C31.5 36 21 47.5 21 62.5C21 75.5 29.5 86.5 42 91.5C21.5 87.5 6 69.5 6 48Z' fill='url(%23sFold)'/%3E%3Cpath d='M6 48C6 24 25.5 7 50.5 7C75.5 7 94 25 94 47C94 58.5 84.5 64 71.5 64C64 64 58 61.8 54 59C60.5 57.5 64.5 52.2 64.5 45.5C64.5 35.5 54.5 27.5 40 27.5C22.5 27.5 10 37.5 6.5 51.5C6.2 50.3 6 49.2 6 48Z' fill='url(%23sTop)'/%3E%3C/svg%3E"
+  />
+  <title>AegisAI — Agentic Hybrid RAG Console</title>
+
+  <style>
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* .brand-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 3px 10px rgba(255, 138, 36, 0.35));
+    } */
+
+
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .session-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    input[type="text"],
+    textarea {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: #061322;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 330px 1fr 360px;
+      gap: 18px;
+      padding: 18px 24px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    main.inspector-closed {
+      grid-template-columns: 340px 1fr;
+    }
+
+    @media (max-width: 1120px) {
+      main,
+      main.inspector-closed {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .file-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .logs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .log-item:hover {
+      border-color: var(--accent);
+    }
+
+    .log-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 0.72rem;
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 560px;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 68vh;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      max-width: 90%;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #0369a1;
+      color: #ffffff;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+    }
+
+    .msg.loading {
+      align-self: flex-start;
+      background: var(--panel-alt);
+      border: 1px dashed var(--accent);
+      color: var(--muted);
+      font-style: italic;
+      animation: pulseMsg 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseMsg {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .trace-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text);
+    }
+
+    .pill.conflict,
+    .pill.warn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .pill.grade {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .citations {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+
+    .cite-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .cite-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #061322;
+    }
+
+    .inspector-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    .inspector-panel.hidden {
+      display: none;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .inspector-header h2 {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .chunk-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .chunk-meta {
+      font-size: 0.73rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .flagged-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      color: #fde68a;
+    }
+
+    .composer {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      background: var(--panel-alt);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .composer textarea {
+      flex: 1;
+      resize: none;
+      min-height: 44px;
+      max-height: 130px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="aegisSwirlTop" x1="15" y1="10" x2="88" y2="55" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffcf70" />
+            <stop offset="45%" stop-color="#ff9e2c" />
+            <stop offset="100%" stop-color="#ff7b1c" />
+          </linearGradient>
+          <linearGradient id="aegisSwirlFold" x1="12" y1="32" x2="62" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffb347" />
+            <stop offset="55%" stop-color="#ff7a18" />
+            <stop offset="100%" stop-color="#d9480f" />
+          </linearGradient>
+          <linearGradient id="aegisSwirlBot" x1="24" y1="42" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8590c" />
+            <stop offset="55%" stop-color="#ff791a" />
+            <stop offset="100%" stop-color="#ffa94d" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M6 48C6 24 25.5 7 50.5 7C75.5 7 94 25 94 47C94 58.5 84.5 64 71.5 64C64 64 58 61.8 54 59C60.5 57.5 64.5 52.2 64.5 45.5C64.5 36.5 57.2 30 47.5 30C33 30 22 41 22 55.5C22 72.5 35.5 86 53 86C67.5 86 80.5 79.5 90.5 69C84 84 68.5 93 50 93C25.5 93 6 73 6 48Z"
+          fill="url(#aegisSwirlBot)"
+        />
+        <path
+          d="M6 48C6 33.5 17.5 24 34 24C48.5 24 60 32.5 63.5 43.5C59 38.5 53 36 46.5 36C31.5 36 21 47.5 21 62.5C21 75.5 29.5 86.5 42 91.5C21.5 87.5 6 69.5 6 48Z"
+          fill="url(#aegisSwirlFold)"
+        />
+        <path
+          d="M6 48C6 24 25.5 7 50.5 7C75.5 7 94 25 94 47C94 58.5 84.5 64 71.5 64C64 64 58 61.8 54 59C60.5 57.5 64.5 52.2 64.5 45.5C64.5 35.5 54.5 27.5 40 27.5C22.5 27.5 10 37.5 6.5 51.5C6.2 50.3 6 49.2 6 48Z"
+          fill="url(#aegisSwirlTop)"
+        />
+      </svg>
+      <h1>AegisAI</h1>
+      <span class="badge">Hybrid RAG • Conflict Guard • FastAPI</span>
+      <span id="healthBadge" class="badge">Checking health...</span>
+    </div>
+
+    <div class="session-controls">
+      <label for="sessionInput">Session:</label>
+      <input id="sessionInput" type="text" value="session_01" style="width: 150px;" />
+      <button class="secondary" onclick="toggleInspector(true)">Inspector</button>
+      <button class="secondary" onclick="refreshLogs()">Refresh Logs</button>
+    </div>
+  </header>
+
+  <main id="mainGrid" class="inspector-closed">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>1. Ingest Document (PDF / TXT / MD)</h2>
+        <div class="file-row">
+          <input
+            id="docFile"
+            type="file"
+            accept=".pdf,.txt,.md"
+            style="display: none;"
+            onchange="handleFileSelect(this)"
+          />
+          <button
+            type="button"
+            id="selectFileBtn"
+            class="secondary"
+            onclick="document.getElementById('docFile').click()"
+          >
+            Choose File
+          </button>
+          <div id="selectedFileName" class="status-box" style="margin-top: 0;">
+            No file selected
+          </div>
+          <button id="ingestBtn" type="button" onclick="ingestDocument()">Upload &amp; Index</button>
+        </div>
+        <div id="ingestStatus" class="status-box">
+          Select a document to chunk, embed, and store in Supabase.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Recent Audit Logs</h2>
+        <div id="logsList" class="logs-list">
+          <div class="log-item">No logs loaded yet.</div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="chat-panel">
+      <div id="messages" class="messages">
+        <div class="msg assistant">
+          Namaste! Main <strong>AegisAI</strong> hoon. Documents ingest karne ke baad aap unse sawaal pooch sakte hain—main hybrid search (vector + BM25), evidence grading, conflict detection, grounding check, aur clickable page citations ke saath jawab doonga.
+        </div>
+      </div>
+
+      <div class="composer">
+        <textarea
+          id="queryInput"
+          placeholder="Ask a question about your uploaded documents... (Enter to send, Shift+Enter for new line)"
+          onkeydown="handleKeyDown(event)"
+        ></textarea>
+        <button id="sendBtn" type="button" onclick="sendQuery()">Send</button>
+      </div>
+    </section>
+
+    <aside id="inspectorPanel" class="inspector-panel hidden">
+      <div class="inspector-header">
+        <h2>Source &amp; Grounding Inspector</h2>
+        <button type="button" class="secondary" onclick="toggleInspector(false)">✕</button>
+      </div>
+      <div id="inspectorContent" class="status-box" style="margin-top: 0;">
+        Click any citation pill on an assistant response to inspect retrieved chunks and grounding checks.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const responseStore = [];
+    let logsStore = [];
+
+    function toggleInspector(open) {
+      const panel = document.getElementById("inspectorPanel");
+      const grid = document.getElementById("mainGrid");
+      if (!panel || !grid) return;
+      if (open) {
+        panel.classList.remove("hidden");
+        grid.classList.remove("inspector-closed");
+      } else {
+        panel.classList.add("hidden");
+        grid.classList.add("inspector-closed");
+      }
+    }
+
+    function openInspectorForResponse(respIdx, filterFile = null, filterPage = null) {
+      const payload = responseStore[respIdx];
+      const box = document.getElementById("inspectorContent");
+      if (!payload || !box) return;
+
+      toggleInspector(true);
+
+      const chunks = Array.isArray(payload.source_chunks) ? payload.source_chunks : [];
+      const grounding = payload.grounding || null;
+      const timings = payload.timings_ms || null;
+
+      let filtered = chunks;
+      if (filterFile) {
+        const byFileAndPage = chunks.filter(
+          (c) =>
+            String(c.file_name || "") === String(filterFile) &&
+            (filterPage == null || String(c.page_number) === String(filterPage))
+        );
+        if (byFileAndPage.length > 0) filtered = byFileAndPage;
+      }
+
+      let html = "";
+
+      if (timings) {
+        html += `
+          <div class="chunk-card" style="margin-bottom: 10px;">
+            <div class="chunk-meta">Stage Latency Breakdown</div>
+            Retrieval: <strong>${timings.retrieval_ms ?? 0} ms</strong> • LLM/Agent: <strong>${timings.llm_ms ?? 0} ms</strong> • Total: <strong>${timings.latency_ms ?? payload.latency_ms ?? 0} ms</strong>
+          </div>
+        `;
+      }
+
+      if (grounding) {
+        const pct = Math.round((Number(grounding.grounding_score ?? 0)) * 100);
+        html += `
+          <div class="chunk-card" style="margin-bottom: 10px;">
+            <div class="chunk-meta">Deterministic Grounding: ${pct}% (${grounding.verified_claims ?? 0}/${grounding.total_claims ?? 0} claims)</div>
+            ${
+              Array.isArray(grounding.flagged_claims) && grounding.flagged_claims.length > 0
+                ? `<div class="flagged-box" style="margin-top: 6px;">
+                    <strong>Flagged / Unverified Claims:</strong><br/>
+                    ${grounding.flagged_claims
+                      .map((f) => `• ${escapeHtml(f.claim)} <em>(${escapeHtml(f.reason)})</em>`)
+                      .join("<br/>")}
+                  </div>`
+                : `<span style="color: var(--success);">All checked claims align with retrieved chunks.</span>`
+            }
+          </div>
+        `;
+      }
+
+      if (filtered.length === 0) {
+        html += `<div class="status-box">No raw chunks attached for this filter.</div>`;
+      } else {
+        html += filtered
+          .map((ch, i) => {
+            const metaLine = `${escapeHtml(ch.file_name || "Document")} • Page ${escapeHtml(ch.page_number ?? "?")} • Chunk #${escapeHtml(ch.chunk_index ?? i)}${
+              ch.rrf_score != null ? ` • RRF: ${ch.rrf_score}` : ""
+            }`;
+            return `
+              <div class="chunk-card" style="margin-bottom: 8px;">
+                <div class="chunk-meta">${metaLine}</div>
+                <div>${escapeHtml(ch.content || "")}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      box.innerHTML = html;
+    }
+
+    function openAuditLog(idx) {
+      const item = logsStore[idx];
+      const box = document.getElementById("inspectorContent");
+      if (!item || !box) return;
+
+      toggleInspector(true);
+
+      const ansText =
+        item.answer && String(item.answer).trim()
+          ? item.answer
+          : "Is purane log mein answer saved nahi hai (naya query chalane ke baad answers save honge).";
+
+      box.innerHTML = `
+        <div class="chunk-card" style="margin-bottom: 10px;">
+          <div class="chunk-meta">Audit Log • Session: ${escapeHtml(item.session_id || "N/A")}</div>
+          <div style="margin-bottom: 6px;"><strong>Question:</strong> ${escapeHtml(item.query || item.question || "")}</div>
+          <div class="log-meta" style="margin-top: 4px;">
+            <span>route: ${escapeHtml(item.route || "unknown")} • grade: ${escapeHtml(item.evidence_grade || "N/A")} • conflict: ${item.has_conflict ? "YES" : "NO"}</span>
+            <span>${Math.round(Number(item.latency_ms || 0))} ms</span>
+          </div>
+        </div>
+        <div class="chunk-card">
+          <div class="chunk-meta">Saved Answer</div>
+          <div>${escapeHtml(ansText)}</div>
+        </div>
+      `;
+    }
+
+    function handleFileSelect(input) {
+      const label = document.getElementById("selectedFileName");
+      if (!label) return;
+      if (input.files && input.files.length > 0) {
+        label.textContent = `Selected: ${input.files[0].name}`;
+        label.style.color = "var(--text)";
+      } else {
+        label.textContent = "No file selected";
+        label.style.color = "var(--muted)";
+      }
+    }
+
+    async function checkHealth() {
+      const badge = document.getElementById("healthBadge");
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        if (data.status === "ready") {
+          badge.textContent = `Ready • ${data.model}`;
+        } else {
+          badge.textContent = `Missing keys: ${(data.missing_env_keys || []).join(", ")}`;
+        }
+      } catch (err) {
+        badge.textContent = "Backend unreachable";
+      }
+    }
+
+    async function ingestDocument() {
+      const fileInput = document.getElementById("docFile");
+      const statusBox = document.getElementById("ingestStatus");
+      const btn = document.getElementById("ingestBtn");
+      const fileLabel = document.getElementById("selectedFileName");
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        statusBox.textContent = "Please choose a .pdf, .txt, or .md file first.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      btn.disabled = true;
+      statusBox.textContent = "Uploading, chunking, and generating embeddings...";
+
+      try {
+        const res = await fetch("/ingest", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Ingestion failed");
+        }
+        const tInfo = data.timings_ms ? ` in ${data.timings_ms.total_ms} ms` : "";
+        statusBox.textContent = `Indexed "${data.file_name}" (${data.chunks_inserted} chunks)${tInfo}.`;
+        fileInput.value = "";
+        if (fileLabel) {
+          fileLabel.textContent = "No file selected";
+          fileLabel.style.color = "var(--muted)";
+        }
+      } catch (err) {
+        statusBox.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function appendLoadingMessage(label = "Retrieving sources & generating answer...") {
+      removeLoadingMessage();
+      const box = document.getElementById("messages");
+      if (!box) return;
+      const div = document.createElement("div");
+      div.id = "loadingBubble";
+      div.className = "msg loading";
+      div.textContent = label;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function removeLoadingMessage() {
+      const existing = document.getElementById("loadingBubble");
+      if (existing) existing.remove();
+    }
+
+    function appendMessage(role, text, meta = null) {
+      removeLoadingMessage();
+      const box = document.getElementById("messages");
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+
+      if (role === "assistant" && meta) {
+        const respIdx = responseStore.length;
+        responseStore.push(meta);
+
+        const gScore = meta.grounding ? Math.round(Number(meta.grounding.grounding_score ?? 0) * 100) : null;
+        const flaggedCount = meta.grounding && Array.isArray(meta.grounding.flagged_claims)
+          ? meta.grounding.flagged_claims.length
+          : 0;
+        const t = meta.timings_ms || {};
+        const timingLabel =
+          t.retrieval_ms != null || t.llm_ms != null
+            ? `ret:${t.retrieval_ms ?? 0}ms • llm:${t.llm_ms ?? 0}ms • tot:${t.latency_ms ?? meta.latency_ms ?? 0}ms`
+            : `${meta.latency_ms ?? 0} ms`;
+
+        const trace = document.createElement("div");
+        trace.className = "trace-bar";
+        trace.innerHTML = `
+          <span class="pill">route: ${escapeHtml(meta.route)}</span>
+          <span class="pill grade">grade: ${escapeHtml(meta.evidence_grade)}</span>
+          <span class="pill ${meta.has_conflict ? "conflict" : ""}">conflict: ${meta.has_conflict ? "YES" : "NO"}</span>
+          ${gScore !== null ? `<span class="pill ${flaggedCount > 0 ? "warn" : "grade"}">grounding: ${gScore}%${flaggedCount > 0 ? ` (${flaggedCount} flagged)` : ""}</span>` : ""}
+          <span class="pill">${escapeHtml(timingLabel)}</span>
+        `;
+        div.appendChild(trace);
+
+        const citeBar = document.createElement("div");
+        citeBar.className = "citations";
+
+        if (Array.isArray(meta.citations) && meta.citations.length > 0) {
+          const seen = new Set();
+          meta.citations.forEach((c) => {
+            const fname = c.file_name || c.source_file || "Document";
+            const pno = c.page_number ?? "?";
+            const key = `${fname}::${pno}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cite-btn";
+            btn.textContent = `[${fname}, Page ${pno}]`;
+            btn.onclick = () => openInspectorForResponse(respIdx, fname, pno);
+            citeBar.appendChild(btn);
+          });
+        }
+
+        const inspectAllBtn = document.createElement("button");
+        inspectAllBtn.type = "button";
+        inspectAllBtn.className = "cite-btn";
+        inspectAllBtn.textContent = "Inspect Evidence";
+        inspectAllBtn.onclick = () => openInspectorForResponse(respIdx);
+        citeBar.appendChild(inspectAllBtn);
+
+        div.appendChild(citeBar);
+      }
+
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendQuery() {
+      const input = document.getElementById("queryInput");
+      const sessionId = document.getElementById("sessionInput").value.trim() || "session_01";
+      const btn = document.getElementById("sendBtn");
+      const query = input.value.trim();
+
+      if (!query) return;
+
+      appendMessage("user", query);
+      input.value = "";
+      btn.disabled = true;
+      appendLoadingMessage("Retrieving hybrid sources, checking evidence & generating answer...");
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, session_id: sessionId, top_k: 4 }),
+        });
+        const data = await res.json();
+        removeLoadingMessage();
+        if (!res.ok) {
+          throw new Error(data.detail || "Chat request failed");
+        }
+        appendMessage("assistant", data.answer, data);
+        refreshLogs();
+      } catch (err) {
+        removeLoadingMessage();
+        appendMessage("assistant", `Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        input.focus();
+      }
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendQuery();
+      }
+    }
+
+    async function refreshLogs() {
+      const list = document.getElementById("logsList");
+      try {
+        const res = await fetch("/logs?limit=15", { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Failed to load logs");
+        }
+        const logs = Array.isArray(data) ? data : (data.logs || []);
+        logsStore = logs;
+        if (logs.length === 0) {
+          list.innerHTML = '<div class="log-item">No audit records yet.</div>';
+          return;
+        }
+        list.innerHTML = logs
+          .map(
+            (item, idx) => `
+          <div class="log-item" onclick="openAuditLog(${idx})" title="Click to view saved answer">
+            <div><strong>${escapeHtml(item.query || item.question || "")}</strong></div>
+            <div class="log-meta">
+              <span>${escapeHtml(item.route || item.route_used || "unknown")} • grade:${escapeHtml(item.evidence_grade || "N/A")}</span>
+              <span>${Math.round(Number(item.latency_ms || 0))}ms</span>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      } catch (err) {
+        list.innerHTML = `<div class="log-item">Logs unavailable: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    checkHealth();
+    refreshLogs();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
