@@ -7,6 +7,11 @@
 ![Supabase](https://img.shields.io/badge/Supabase-pgvector-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq-LLM_Inference-F55036?style=for-the-badge&logo=groq&logoColor=white)
 
+**Live Demo:** [https://aegisai-hybrid-rag.onrender.com](https://aegisai-hybrid-rag.onrender.com)  
+**Interactive API Docs (Swagger UI):** [https://aegisai-hybrid-rag.onrender.com/docs](https://aegisai-hybrid-rag.onrender.com/docs)
+
+> **Note:** Hosted on Render's free tier. After periods of inactivity, the initial request may take ~50–60 seconds to wake up due to cold start.
+
 ---
 
 ## Overview
@@ -85,16 +90,14 @@ AegisAI combines the ranked results of vector search and BM25 using Reciprocal R
 
 The fusion score is calculated as:
 
-\[
-RRF(d)=\sum_{r \in R}\frac{1}{k+rank_r(d)}
-\]
+$$RRF(d)=\sum_{r \in R}\frac{1}{k+rank_r(d)}$$
 
 Where:
 
-- \(d\) represents a retrieved document chunk.
-- \(R\) represents the retrieval methods.
-- \(rank_r(d)\) represents the chunk's rank in a retrieval method.
-- \(k=60\) is the ranking constant.
+- $d$ represents a retrieved document chunk.
+- $R$ represents the retrieval methods.
+- $rank_r(d)$ represents the chunk's rank in a retrieval method.
+- $k=60$ is the ranking constant.
 
 This approach combines semantic relevance with exact keyword matching.
 
@@ -167,7 +170,7 @@ Create a `.env` file using `.env.example` as a template.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=qwen/qwen3.8-27b
 
 SUPABASE_URL=https://your-project-id.supabase.co
 SUPABASE_KEY=your_supabase_key
