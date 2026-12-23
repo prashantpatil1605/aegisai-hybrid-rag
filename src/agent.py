@@ -165,6 +165,7 @@ User Question:
     response = client.chat.completions.create(
         model=GROQ_MODEL,
         temperature=0.1,
+        max_tokens=750,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -226,6 +227,7 @@ def run_agent(query: str, session_id: str = "default_session", top_k: int = 6) -
         resp = client.chat.completions.create(
             model=GROQ_MODEL,
             temperature=0.3,
+            max_tokens=500,
             messages=[
                 {
                     "role": "system",
@@ -322,10 +324,3 @@ def run_agent(query: str, session_id: str = "default_session", top_k: int = 6) -
         "conflict_summary": grading["conflict_summary"],
         "latency_ms": latency_ms,
     }
-
-
-
-
-
-
-
